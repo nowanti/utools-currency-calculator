@@ -1,4 +1,4 @@
-# 汇率计算器
+# 新汇率计算器
 
 在 uTools 中并排换算多种法币、加密资产和贵金属。在任意一行输入金额，该币种就成为基准，其他行同步更新。可按名称或代码添加币种，调整小数位、排序，并一键复制结果。
 
@@ -11,9 +11,9 @@ npm ci
 npm run build
 ```
 
-1. 打开「uTools 开发者工具」，新建名为「汇率计算器」的项目。
+1. 打开「uTools 开发者工具」，新建名为「新汇率计算器」的项目。
 2. 选择本仓库构建出的 `dist/plugin.json`，点击「安装（开发模式）」和「打开」。
-3. 之后在 uTools 输入「汇率计算器」即可唤起，也可以直接输入 `100 USD CNY`。[uTools 官方安装说明](https://www.u-tools.cn/docs/getting-started/create-plugin.html)
+3. 之后在 uTools 输入「新汇率计算器」「汇率计算器」「汇率换算」「汇率」或 `hl` 即可唤起，也可以直接输入 `100 USD CNY`。[uTools 官方安装说明](https://www.u-tools.cn/docs/getting-started/create-plugin.html)
 
 本地开发可用 `npm run dev` 在浏览器预览，`npm test` 运行测试。
 

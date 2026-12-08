@@ -1,4 +1,4 @@
-# 汇率计算器
+# 新汇率计算器
 
 - 插件清单位于 `public/plugin.json`。汇率源与缓存位于 `src/providers.js` 和 `src/data.js`，币种搜索及换算逻辑位于 `src/model.js`。
 - 以 Frankfurter 的 `/v2/currencies` 响应为完整目录。缺少报价的币种仍可搜索。交叉换算的两条报价必须同源且同日。
