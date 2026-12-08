@@ -1,0 +1,17 @@
+{
+  "main": "index.html",
+  "logo": "logo.png",
+  "preload": "preload.js",
+  "features": [
+    {
+      "code": "currency-calculator",
+      "description": "查询与换算全币种参考汇率",
+      "cmds": ["汇率计算器", "汇率换算", "汇率", {
+        "type": "regex",
+        "label": "换算货币金额",
+        "match": "/^[+-]?(?:\\d[\\d,]*(?:\\.\\d*)?|\\.\\d+)\\s*(?:[a-zA-Z][a-zA-Z0-9]{2,10}|[\\u3400-\\u9fff]{1,12})(?:\\s*(?:兑|换|转|→|->|\\/|to)?\\s*(?:[a-zA-Z][a-zA-Z0-9]{2,10}|[\\u3400-\\u9fff]{1,12}))?$/i",
+        "maxLength": 80
+      }]
+    }
+  ]
+}
