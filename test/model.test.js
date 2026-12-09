@@ -1,10 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { parseQuery, quotePair, currencyName, matchesCurrency } from '../src/model.js';
 
 const catalog = ['USD','CNY','HKD','BTC','AAVE','USDT'].map(code => ({
   iso_code: code, name: code === 'AAVE' ? 'Aave' : code,
 }));
+
+test('uTools matches copied amounts and passes them to the currency parser', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../public/plugin.json', import.meta.url), 'utf8'));
+  const feature = manifest.features.find(item => item.code === 'currency-calculator');
+  const command = feature.cmds.find(item => item.type === 'regex');
+  const [, pattern, flags] = /^\/(.*)\/([a-z]*)$/.exec(command.match);
+  const matcher = new RegExp(pattern, flags);
+  for (const [text, amount] of [['276.43', 276.43], [' 1,234.50 ', 1234.5], ['-.5', -0.5], ['0', 0], ['42', 42]]) {
+    assert.ok(matcher.test(text), text);
+    assert.deepEqual(parseQuery(text, []), { amount, from: null, to: null });
+  }
+  for (const text of ['100 USD CNY', '.5aave to usd', '100港币兑人民币']) {
+    assert.ok(matcher.test(text) && parseQuery(text, catalog), text);
+  }
+  for (const text of ['', 'hello', '1,23', '12.3.4', '2026-12-09', '12 34']) {
+    assert.equal(matcher.test(text), false, text);
+  }
+});
+
 test('launch expressions resolve aliases, joined ISO codes and four-letter assets', () => {
   for (const [text, amount, from, to] of [
     ['100 美元', 100, 'USD', null], ['１，２００港币兑人民币', 1200, 'HKD', 'CNY'],

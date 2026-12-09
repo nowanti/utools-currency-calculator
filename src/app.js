@@ -407,9 +407,11 @@ function applyEntry(text) {
   // Keep every original digit, including those beyond Number.MAX_SAFE_INTEGER.
   const token = text.normalize('NFKC').trim().match(/^[+-]?[\d,.]+/)?.[0];
   amountValue = token && decimalInput(token) !== null ? token : String(parsed.amount);
-  from = parsed.from || from;
-  codes = [...new Set([...favorites, from])];
-  if (parsed.to && !codes.includes(parsed.to)) codes.push(parsed.to);
+  if (parsed.from) {
+    from = parsed.from;
+    codes = [...new Set([...favorites, from])];
+    if (parsed.to && !codes.includes(parsed.to)) codes.push(parsed.to);
+  }
   sortDirection = '';
   return true;
 }
